@@ -1,4 +1,4 @@
-#WIFI fixes
+# IFI fixes
 
 sudo nano /etc/modprobe.d/rtw89.conf
 
@@ -12,7 +12,7 @@ wifi.powersave=2
 
 sudo dracut --regenerate-all --force
 
-#DNF speed improvements
+# DNF speed improvements
 
 sudo nano /etc/dnf/dnf.conf
 
@@ -20,7 +20,7 @@ sudo nano /etc/dnf/dnf.conf
 max_parallel_downloads=20
 install_weak_deps=False
 
-#Set Cloudflare DNS
+# Set Cloudflare DNS
 
 nmcli connection modify "POCOX4" ipv4.dns "1.1.1.1 1.0.0.1"
 nmcli connection modify "POCOX4" ipv4.ignore-auto-dns yes
@@ -31,7 +31,7 @@ nmcli connection modify "POCOX4" ipv6.ignore-auto-dns yes
 nmcli connection down "POCOX4"
 nmcli connection up "POCOX4"
 
-#NPM dependecy age rule
+# NPM dependecy age rule
 
 npm config set min-release-age 7
 npm config set ignore-scripts true
