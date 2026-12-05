@@ -56,5 +56,13 @@ Pin: origin packages.mozilla.org
 Pin-Priority: 1000
 EOF
 
+    For Ubuntu users: If you want to replace the snap version of firefox to the deb version, you need to pin the firefox snap version from the APT package manager before removing the snap package with sudo snap remove firefox command to prevent unwanted upgrades to the snap version of firefox. 
+
+sudo tee -a /etc/apt/preferences.d/mozilla > /dev/null << EOF
+Package: firefox
+Pin: release o=Ubuntu
+Pin-Priority: -1
+EOF 
+
 sudo apt update
 sudo apt install firefox
